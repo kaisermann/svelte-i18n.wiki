@@ -26,7 +26,7 @@ There are two different ways of adding a new dicitonary of messages to a certain
 
 ##### Synchronous
 
-Just `import`/`require` your locale `.json` files and pass them to the [`addMessages(locale, dict)`](/kaisermann/svelte-i18n/wiki/Methods#addmessageto) method.
+Just `import`/`require` your locale `.json` files and pass them to the [`addMessages(locale, dict)`](/kaisermann/svelte-i18n/wiki/Methods#addmessage) method.
 
 ```js
 import { addMessages } from 'svelte-i18n'
