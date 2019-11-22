@@ -60,7 +60,7 @@ A [`$locale`](/kaisermann/svelte-i18n/Locale) value change will automatically lo
 
 #### Setting the initial locale
 
-After populating your [`$dictionary`](kaisermann/svelte-i18n/wiki/Dictionary) with [`addMessages()`](kaisermann/svelte-i18n/wiki/Methods#addmessages) or registering loaders via [`register()`](kaisermann/svelte-i18n/wiki/Methods#register), you are ready to set the initial locale of your app. You can use [`waitInitialLocale()`](kaisermann/svelte-i18n/wiki/Methods#getclientlocale) to help set the initial value and wait for its loading.
+After populating your [`$dictionary`](/kaisermann/svelte-i18n/wiki/Dictionary) with [`addMessages()`](/kaisermann/svelte-i18n/wiki/Methods#addmessages) or registering loaders via [`register()`](/kaisermann/svelte-i18n/wiki/Methods#register), you are ready to set the initial locale of your app. You can use [`waitInitialLocale()`](/kaisermann/svelte-i18n/wiki/Methods#getclientlocale) to help set the initial value and wait for its loading.
 
 If the initial locale is not fully loaded, you have to wait for it's loaders to finish before rendering your app.
 
