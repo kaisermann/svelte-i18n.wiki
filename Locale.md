@@ -9,6 +9,8 @@ The `locale` store defines what is the current locale. When its value is changed
 - If yes, changing the `locale` is an async operation.
 - If no, the locale's dictionary is fully loaded and changing the locale is a sync operation.
 
+The `<html lang>` attribute is automatically updated to the current locale.
+
 #### Usage on component
 
 To change the locale inside a component is as simple as assinging it a new value.
