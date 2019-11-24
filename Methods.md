@@ -47,7 +47,7 @@ Registers a async message `loader` for the specified `locale`. The loader queue 
 
 `waitLocale(locale: string = $locale): Promise<void>`
 
-Awaits for the `locale` to be updated after fetching any enqueued message loaders. Great to use in the `preload` method of Sapper.
+Preloads all the message dictionaries related to the `locale` without changing the current `$locale`. Great to use in the `preload` method of Sapper.
 
 **Example**:
 
@@ -67,81 +67,54 @@ Awaits for the `locale` to be updated after fetching any enqueued message loader
 </script>
 ```
 
-#### preloadLocale
+#### setInitialLocale
 
-> `import { preloadLocale } from 'svelte-i18n'`
+> `import { setInitialLocale } from 'svelte-i18n'`
 
-`preloadLocale(locale: string): Promise<void>`
+`setInitialLocale(options: Options): Promise<void> | void`
 
-Preloads all the message dictionaries related to the `locale` without changing the current `$locale`.
+Sets the initial locale based on the options passed and waits for its messages to load. This methods is also used to set the locale that should be used as a fallback if a certain message wasn't found in the chosen locale.
 
-**Example**:
+If the locale dictionary is fully loaded, this method is synchronous. Otherwise, it returns a promise.
 
-```js
-// Register some loaders
-register('en', () => import('./_locales/en.json'))
-register('en-US', () => import('./_locales/en-US.json'))
-register('en-GB', () => import('./_locales/en-GB.json'))
+**Options:**
 
-// Preload the registered messages of en-US and en
-preloadLocale('en-US')
-```
+`````ts
+interface Options {
+  // the fallback locale to use if no message is found in the current one
+  fallback: string
 
-#### getClientLocale
-
-> `import { getClientLocale } from 'svelte-i18n'`
-
-`getClientLocale(object: Options)`
-
-Helps getting a initial locale following a set of optional heuristics.
-
-```js
-const initialLocale = getClientLocale({
-  // the default locale, if none found
-  default: 'en-US',
-
-  // when 'true', check the 'window.navigator.language'
-  navigator: true,
+  // when 'true', check the 'window.navigator.language' to set the current locale
+  navigator: boolean
 
   // key to look for a locale on 'window.location.search'
   // 'example.com?locale=en-US'
-  search: 'lang',
+  search: string
 
   // key to look for a locale on 'window.location.hash'
   // 'example.com#locale=en-US'
-  hash: 'locale',
+  hash: string
 
   // pattern to look in the window.location.pathname.
   // It returns the first capturing group.
-  pathname: /^\/(.*?)\//,
+  pathname: RegExp
 
   // pattern to look in the window.location.hostname.
   // It returns the first capturing group.
-  hostname: /^(.*?)\./,
-})
-
-locale.set(initialLocale)
-```
-
-#### waitInitialLocale
-
-> `import { waitInitialLocale } from 'svelte-i18n'`
-
-`waitInitialLocale(options: Options): Promise<void>`
-
-Sets the initial locale based on the options passed and waits for its messages to load. This is basically a shortcut for [`$locale.set`](/kaisermann/svelte-i18n/wiki/Locale) combined with [`getClientLocale()`](#getclientlocale).
+  hostname: RegExp
+}````
 
 **Example**:
 
 ```svelte
 <script context="module">
-  import { waitInitialLocale } from 'svelte-i18n'
+  import { setInitialLocale } from 'svelte-i18n'
 
   export async function preload() {
-    return waitInitialLocale({
-      default: 'en-US',
+    return setInitialLocale({
+      fallback: 'en-US',
       navigator: true,
     })
   }
 </script>
-```
+`````

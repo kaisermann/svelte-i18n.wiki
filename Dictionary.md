@@ -28,4 +28,4 @@ The `$dictionary` store is responsible for holding all loaded message definition
 }
 ```
 
-It's recommended to use the [`addMessagesTo()`](/kaisermann/svelte-i18n/wiki/Methods#addmessagesto) and [`register()`](/kaisermann/svelte-i18n/wiki/Methods#register) methods to add new message dictionaries to your app.
+It's recommended to use the [`addMessagesTo()`](/kaisermann/svelte-i18n/wiki/Methods#addmessages) and [`register()`](/kaisermann/svelte-i18n/wiki/Methods#register) methods to add new message dictionaries to your app.

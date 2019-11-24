@@ -44,7 +44,7 @@ addMessages('pt', pt)
 
 ##### Asynchronous
 
-A more performant way to load your dictionaries is to register `loader` methods. This way, only the files registered to the current locale will be loaded. A `loader` is a method which must return a `Promise` that resolves to a `JSON` object.
+A more performant way to load your dictionaries is to register `loader` methods. This way, only the files registered to the current locale will be loaded. A `loader` is a method which must return a `Promise` that resolves to a `JSON` object. A [`$locale`](/kaisermann/svelte-i18n/Locale) value change will automatically load the registered loaders for the new locale.
 
 ```js
 import { register } from 'svelte-i18n'
@@ -56,11 +56,9 @@ register('pt', () => import('./pt.json'))
 // en, en-US and pt are not available yet
 ```
 
-A [`$locale`](/kaisermann/svelte-i18n/Locale) value change will automatically load the registered loaders for the new locale.
-
 #### Setting the initial locale
 
-After populating your [`$dictionary`](/kaisermann/svelte-i18n/wiki/Dictionary) with [`addMessages()`](/kaisermann/svelte-i18n/wiki/Methods#addmessages) or registering loaders via [`register()`](/kaisermann/svelte-i18n/wiki/Methods#register), you are ready to set the initial locale of your app. You can use [`waitInitialLocale()`](/kaisermann/svelte-i18n/wiki/Methods#getclientlocale) to help set the initial value and wait for its loading.
+After populating your [`$dictionary`](/kaisermann/svelte-i18n/wiki/Dictionary) with [`addMessages()`](/kaisermann/svelte-i18n/wiki/Methods#addmessages) or registering loaders via [`register()`](/kaisermann/svelte-i18n/wiki/Methods#register), you are ready to set the initial locale of your app. You can use [`setInitialLocale()`](/kaisermann/svelte-i18n/wiki/Methods#setinitiallocale) to help set the initial value and wait for its loading.
 
 If the initial locale is not fully loaded, you have to wait for it's loaders to finish before rendering your app.
 
@@ -70,16 +68,18 @@ In **Sapper**, you can use the `preload` static method:
 
 ```svelte
 <script context="module">
-  import { waitInitialLocale } from 'svelte-i18n'
+  import { setInitialLocale } from 'svelte-i18n'
 
   export async function preload() {
-    return waitInitialLocale({
-      default: 'en-US',
+    return setInitialLocale({
+      fallback: 'en-US',
       navigator: true
     })
   }
 </script>
 ```
+
+Please note that the `fallback` locale is always loaded, independent of the current locale, since only some messages can be missing.
 
 #### Localizing your app
 
