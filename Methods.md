@@ -1,3 +1,95 @@
+#### init
+
+> `import { init } from 'svelte-i18n'`
+
+`init(options: InitOptions): void`
+
+Method responsible for configuring some of the library behaviours such as the global fallback and initial locales. Must be called before setting a locale and displaying your view.
+
+```ts
+interface InitOptions {
+  // the global fallback locale
+  fallbackLocale: string
+  // set of heuristic configs to define the client's locale
+  initialLocale?: InitialLocaleOptions
+  // custom time/date/number formats
+  formats?: Formats
+  // loading delay interval
+  loadingDelay?: number
+}
+
+interface InitialLocaleOptions {
+  // the fallback locale to use if no message is found in the current one
+  fallback?: string
+  // when 'true', check the 'window.navigator.language' to set the current locale
+  navigator?: boolean
+  // key to look for a locale on 'window.location.search'
+  // 'example.com?locale=en-US'
+  search?: string
+  // key to look for a locale on 'window.location.hash'
+  // 'example.com#locale=en-US'
+  hash?: string
+  // pattern to look in the window.location.pathname.
+  // It returns the first capturing group.
+  pathname?: RegExp
+  // pattern to look in the window.location.hostname.
+  // It returns the first capturing group.
+  hostname?: RegExp
+}
+```
+
+**Example**:
+
+```js
+import { init } from 'svelte-i18n'
+
+init({
+  // fallback to en if current locale is not in the dictionary
+  fallbackLocale: 'en',
+  initialLocale: {
+    // based on the user's browser
+    navigator: true,
+  },
+})
+```
+
+##### Custom formats
+
+It's possible to define custom format styles via the `formats` property if you want to quickly pass a set of options to the underlying `Intl` formatter.
+
+```ts
+interface Formats {
+  number: Record<string, Intl.NumberFormatOptions>
+  date: Record<string, Intl.DateTimeFormatOptions>
+  time: Record<string, Intl.DateTimeFormatOptions>
+}
+```
+
+Please refer to the [Intl.NumberFormat](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/NumberFormat) and [Intl.DateTimeFormat](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/DateTimeFormat) documentations to see available formatting options.
+
+**Example**:
+
+```js
+import { init } from 'svelte-i18n'
+
+init({
+  // fallback to en if current locale is not in the dictionary
+  fallbackLocale: 'en',
+  formats: {
+    number: {
+      EUR: { style: 'currency', currency: 'EUR' },
+    },
+  },
+})
+```
+
+```html
+<div>
+  {$_.number(123456.789, { format: 'EUR' })}
+</div>
+<!-- 123.456,79 € -->
+```
+
 #### addMessages
 
 `import { addMessages } from 'svelte-i18n`
@@ -39,7 +131,7 @@ addMessages('pt', {
 
 `register(locale: string, loader: () => Promise<object>): void`
 
-Registers a async message `loader` for the specified `locale`. The loader queue is executed when changing to related `locale` or when calling `preloadLocale(locale)`.
+Registers an async message `loader` for the specified `locale`. The loader queue is executed when changing to `locale` or when calling `preloadLocale(locale)`.
 
 #### waitLocale
 
@@ -47,7 +139,7 @@ Registers a async message `loader` for the specified `locale`. The loader queue 
 
 `waitLocale(locale: string = $locale): Promise<void>`
 
-Preloads all the message dictionaries related to the `locale` without changing the current `$locale`. Great to use in the `preload` method of Sapper.
+Preloads and awaits for all the message dictionaries related to the `locale`. Great to use in the `preload` method of Sapper.
 
 **Example**:
 
@@ -65,19 +157,4 @@ Preloads all the message dictionaries related to the `locale` without changing t
     return waitLocale()
   }
 </script>
-```
-
-#### configure
-
-> `import { configure } from 'svelte-i18n'`
-
-`configure(options: Options): void`
-
-```ts
-interface Options {
-  fallbackLocale: string
-  initialLocale: string
-  formats: Formats
-  loadingDelay: number
-}
 ```
