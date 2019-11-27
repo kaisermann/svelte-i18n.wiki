@@ -67,54 +67,17 @@ Preloads all the message dictionaries related to the `locale` without changing t
 </script>
 ```
 
-#### setInitialLocale
+#### configure
 
-> `import { setInitialLocale } from 'svelte-i18n'`
+> `import { configure } from 'svelte-i18n'`
 
-`setInitialLocale(options: Options): Promise<void> | void`
+`configure(options: Options): void`
 
-Sets the initial locale based on the options passed and waits for its messages to load. This methods is also used to set the locale that should be used as a fallback if a certain message wasn't found in the chosen locale.
-
-If the locale dictionary is fully loaded, this method is synchronous. Otherwise, it returns a promise.
-
-**Options:**
-
-`````ts
+```ts
 interface Options {
-  // the fallback locale to use if no message is found in the current one
-  fallback: string
-
-  // when 'true', check the 'window.navigator.language' to set the current locale
-  navigator: boolean
-
-  // key to look for a locale on 'window.location.search'
-  // 'example.com?locale=en-US'
-  search: string
-
-  // key to look for a locale on 'window.location.hash'
-  // 'example.com#locale=en-US'
-  hash: string
-
-  // pattern to look in the window.location.pathname.
-  // It returns the first capturing group.
-  pathname: RegExp
-
-  // pattern to look in the window.location.hostname.
-  // It returns the first capturing group.
-  hostname: RegExp
-}````
-
-**Example**:
-
-```svelte
-<script context="module">
-  import { setInitialLocale } from 'svelte-i18n'
-
-  export async function preload() {
-    return setInitialLocale({
-      fallback: 'en-US',
-      navigator: true,
-    })
-  }
-</script>
-`````
+  fallbackLocale: string
+  initialLocale: string
+  formats: Formats
+  loadingDelay: number
+}
+```
