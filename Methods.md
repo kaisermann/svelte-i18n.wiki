@@ -128,6 +128,17 @@ addMessages('pt', { field_2: 'Sobrenome' })
 
 Registers an async message `loader` for the specified `locale`. The loader queue is executed when changing to `locale` or when calling `waitLocale(locale)`.
 
+**Example**:
+
+```js
+import { register } from 'svelte-i18n'
+
+register('en', () => import('./_locales/en.json'))
+register('pt', () => import('./_locales/pt.json'))
+```
+
+See [how to asynchronously load dictionaries](/svelte-i18n/wiki#22-asynchronous).
+
 #### waitLocale
 
 > `import { waitLocale } from 'svelte-i18n'`
