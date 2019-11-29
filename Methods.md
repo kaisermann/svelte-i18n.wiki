@@ -126,7 +126,7 @@ addMessages('pt', { field_2: 'Sobrenome' })
 
 `register(locale: string, loader: () => Promise<object>): void`
 
-Registers an async message `loader` for the specified `locale`. The loader queue is executed when changing to `locale` or when calling `preloadLocale(locale)`.
+Registers an async message `loader` for the specified `locale`. The loader queue is executed when changing to `locale` or when calling `waitLocale(locale)`.
 
 #### waitLocale
 
@@ -134,18 +134,19 @@ Registers an async message `loader` for the specified `locale`. The loader queue
 
 `waitLocale(locale: string = $locale): Promise<void>`
 
-Preloads and awaits for all the message dictionaries related to the `locale`. Great to use in the `preload` method of Sapper.
+Executes the queue of `locale`. If the queue isn't resolved yet, the same promise is returned. Great to use in the `preload` method of Sapper for awaiting [`loaders`](/svelte-i18n/wiki#22-asynchronous).
 
 **Example**:
 
 ```svelte
-<!-- Locale: en -->
 <script context="module">
-  import { register, waitLocale } from 'svelte-i18n'
+  import { register, waitLocale, init } from 'svelte-i18n'
 
   register('en', () => import('./_locales/en.json'))
   register('pt-BR', () => import('./_locales/pt-BR.json'))
   register('es-ES', () => import('./_locales/es-ES.json'))
+
+  init({ fallbackLocale: 'en' })
 
   export async function preload() {
     // awaits for 'en' loaders
