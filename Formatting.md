@@ -35,6 +35,23 @@ interface MessageObject {
 
 You can pass a `string` as the first parameter for a less verbose way of formatting a message.
 
+If the message id literal value is not in the root of the dicitonary, `.` (dots) are interpreted as a path:
+
+```jsonc
+// en.json
+{
+  "shallow.prop": "Shallow property",
+  "deep": {
+    "property": "Deep property"
+  }
+}
+```
+
+```svelte
+<div>{$_('shallow.prop')}</div> <!-- Shallow property -->
+<div>{$_('deep.prop')}</div> <!-- Deep property -->
+```
+
 ### Formatting utilities
 
 The formatter method also provides some casing methods:
