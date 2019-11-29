@@ -101,16 +101,11 @@ Merge one ore more dictionary of messages with the `locale` dictionary.
 **Example**:
 
 ```js
-addMessages('en', {
-  field_1: 'Name',
-}, {
-  field_2: 'Last Name'
-})
-addMessages('pt', {
-  field_1: 'Nome',
-}, {
-  field_2: 'Sobrenome'
-})
+addMessages('en', { field_1: 'Name' })
+addMessages('en', { field_2: 'Last Name' })
+
+addMessages('pt', { field_1: 'Nome' })
+addMessages('pt', { field_2: 'Sobrenome' })
 
 // Results in dictionary
 {
