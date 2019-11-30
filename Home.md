@@ -30,15 +30,15 @@ Just `import`/`require` your locale `.json` files and pass them to the [`addMess
 
 ```js
 // src/i18n.js
-import { addMessages } from 'svelte-i18n'
+import { addMessages } from 'svelte-i18n';
 
-import en from './en.json'
-import enUS from './en-US.json'
-import pt from './pt.json'
+import en from './en.json';
+import enUS from './en-US.json';
+import pt from './pt.json';
 
-addMessages('en', en)
-addMessages('en-US', enUS)
-addMessages('pt', pt)
+addMessages('en', en);
+addMessages('en-US', enUS);
+addMessages('pt', pt);
 
 // en, en-US and pt are available
 ```
@@ -49,11 +49,11 @@ A more performant way to load your dictionaries is to register `loader` methods.
 
 ```js
 // src/i18n.js
-import { register } from 'svelte-i18n'
+import { register } from 'svelte-i18n';
 
-register('en', () => import('./en.json'))
-register('en-US', () => import('./en-US.json'))
-register('pt', () => import('./pt.json'))
+register('en', () => import('./en.json'));
+register('en-US', () => import('./en-US.json'));
+register('pt', () => import('./pt.json'));
 
 // en, en-US and pt are not available yet
 ```
@@ -64,19 +64,19 @@ After populating your [`$dictionary`](/kaisermann/svelte-i18n/wiki/Dictionary) w
 
 ```js
 // src/i18n.js
-import { register, init } from 'svelte-i18n'
+import { register, init } from 'svelte-i18n';
 
-register('en', () => import('./en.json'))
-register('en-US', () => import('./en-US.json'))
-register('pt', () => import('./pt.json'))
+register('en', () => import('./en.json'));
+register('en-US', () => import('./en-US.json'));
+register('pt', () => import('./pt.json'));
 // en, en-US and pt are not available yet
 
 init({
-  fallbackLocale: 'en',
-  initialLocale: {
-    navigator: true, // i.e 'en-US'
-  },
-})
+	fallbackLocale: 'en',
+	initialLocale: {
+		navigator: true, // i.e 'en-US'
+	},
+});
 // starts loading 'en-US' and 'en'
 ```
 
@@ -118,3 +118,5 @@ After having the initial locale set, you're ready to start localizing your app. 
   <a>{$_('sign_up')}</a>
 </nav>
 ```
+
+See [Formatting](/kaisermann/svelte-i18n/wiki/Formatting) to read about the supported message syntax.

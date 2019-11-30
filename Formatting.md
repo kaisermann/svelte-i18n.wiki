@@ -1,6 +1,14 @@
-`import { _, t, format } from 'svelte-i18n'`
+### Message syntax
+
+Under the hood, `formatjs` is used for localizing your messages. It allows `svelte-i18n` to support the ICU message syntax. It is strongly recommended to read their documentation about it.
+
+- [Basic Internationalization Principles](https://formatjs.io/guides/basic-i18n/)
+- [Runtime Environments](https://formatjs.io/guides/runtime-environments/)
+- [ICU Message Syntax](https://formatjs.io/guides/message-syntax/)
 
 ### `$format` or `$_` or `$t`
+
+`import { _, t, format } from 'svelte-i18n'`
 
 The `$format` store is the actual formatter method. It's also aliased as `$_` and `$t` for convenience. To format a message is as simple as executing the `$format` method:
 
@@ -14,24 +22,24 @@ The `$format` store is the actual formatter method. It's also aliased as `$_` an
 
 The formatter can be called with two different signatures:
 
-- `format(messageId: string, options?: MessageObject): string`
-- `format(options: MessageObject): string`
+-   `format(messageId: string, options?: MessageObject): string`
+-   `format(options: MessageObject): string`
 
 ```ts
 interface MessageObject {
-  id?: string
-  locale?: string
-  format?: string
-  default?: string
-  values?: Record<string, string | number | Date>
+	id?: string;
+	locale?: string;
+	format?: string;
+	default?: string;
+	values?: Record<string, string | number | Date>;
 }
 ```
 
-- `id`: represents the path to a specific message;
-- `locale`: forces a specific locale;
-- `default`: the default value in case of message not found in the current locale;
-- `format`: the format to be used. See [#formats](#formats);
-- `values`: properties that should be interpolated in the message;
+-   `id`: represents the path to a specific message;
+-   `locale`: forces a specific locale;
+-   `default`: the default value in case of message not found in the current locale;
+-   `format`: the format to be used. See [#formats](#formats);
+-   `values`: properties that should be interpolated in the message;
 
 You can pass a `string` as the first parameter for a less verbose way of formatting a message.
 
@@ -40,10 +48,10 @@ If the message id literal value is not in the root of the dicitonary, `.` (dots)
 ```jsonc
 // en.json
 {
-  "shallow.prop": "Shallow property",
-  "deep": {
-    "property": "Deep property"
-  }
+	"shallow.prop": "Shallow property",
+	"deep": {
+		"property": "Deep property"
+	}
 }
 ```
 
@@ -56,10 +64,10 @@ If the message id literal value is not in the root of the dicitonary, `.` (dots)
 
 The formatter method also provides some casing methods:
 
-- `_.upper` - transforms a localized message into uppercase;
-- `_.lower` - transforms a localized message into lowercase;
-- `_.capital` - capitalize a localized message;
-- `_.title` - transforms the message into title case;
+-   `_.upper` - transforms a localized message into uppercase;
+-   `_.lower` - transforms a localized message into lowercase;
+-   `_.capital` - capitalize a localized message;
+-   `_.title` - transforms the message into title case;
 
 ```html
 <div>{$_.upper('greeting.ask')}</div>
@@ -117,23 +125,23 @@ Formats a number with the specified locale and format. Please refer to the [#for
 
 **Number:**
 
-- `currency`: `{ style: 'currency' }`
-- `percent`: `{ style: 'percent' }`
-- `scientific`: `{ notation: 'scientific' }`
-- `engineering`: `{ notation: 'engineering' }`
-- `compactLong`: `{ notation: 'compact', compactDisplay: 'long' }`
-- `compactShort`: `{ notation: 'compact', compactDisplay: 'short' }`
+-   `currency`: `{ style: 'currency' }`
+-   `percent`: `{ style: 'percent' }`
+-   `scientific`: `{ notation: 'scientific' }`
+-   `engineering`: `{ notation: 'engineering' }`
+-   `compactLong`: `{ notation: 'compact', compactDisplay: 'long' }`
+-   `compactShort`: `{ notation: 'compact', compactDisplay: 'short' }`
 
 **Date:**
 
-- `short`: `{ month: 'numeric', day: 'numeric', year: '2-digit' }`
-- `medium`: `{ month: 'short', day: 'numeric', year: 'numeric' }`
-- `long`: `{ month: 'long', day: 'numeric', year: 'numeric' }`
-- `full`: `{ weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' }`
+-   `short`: `{ month: 'numeric', day: 'numeric', year: '2-digit' }`
+-   `medium`: `{ month: 'short', day: 'numeric', year: 'numeric' }`
+-   `long`: `{ month: 'long', day: 'numeric', year: 'numeric' }`
+-   `full`: `{ weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' }`
 
 **Time:**
 
-- `short`: `{ hour: 'numeric', minute: 'numeric' }`
-- `medium`: `{ hour: 'numeric', minute: 'numeric', second: 'numeric' }`
-- `long`: `{ hour: 'numeric', minute: 'numeric', second: 'numeric', timeZoneName: 'short' }`
-- `full`: `{ hour: 'numeric', minute: 'numeric', second: 'numeric', timeZoneName: 'short' }`
+-   `short`: `{ hour: 'numeric', minute: 'numeric' }`
+-   `medium`: `{ hour: 'numeric', minute: 'numeric', second: 'numeric' }`
+-   `long`: `{ hour: 'numeric', minute: 'numeric', second: 'numeric', timeZoneName: 'short' }`
+-   `full`: `{ hour: 'numeric', minute: 'numeric', second: 'numeric', timeZoneName: 'short' }`
