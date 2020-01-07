@@ -165,3 +165,38 @@ Executes the queue of `locale`. If the queue isn't resolved yet, the same promis
   }
 </script>
 ```
+
+### Low level API
+
+#### getDateFormatter / getTimeFormatter / getNumberFormatter
+
+> `import { getDateFormatter, getNumberFormatter, getTimeFormatter } from 'svelte-i18n'`
+
+```ts
+type FormatterOptions<T> = T & {
+  format?: string
+  locale?: string // defaults to current locale
+}
+
+getDateFormatter(
+  options: FormatterOptions<Intl.DateTimeFormatOptions>
+): Intl.DateTimeFormat
+
+getTimeFormatter(
+  options: FormatterOptions<Intl.DateTimeFormatOptions>
+): Intl.DateTimeFormat
+
+getNumberFormatter(
+  options: FormatterOptions<Intl.NumberFormatOptions>
+): Intl.NumberFormat
+```
+
+Each of these methods return their respective [`Intl.xxxxFormatter`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects#Internationalization) variant. Click [here](/kaisermann/svelte-i18n/wiki/formatting#accessing-formatters-directly) for an example of usage.
+
+#### getMessageFormatter
+
+> `import { getMessageFormatter } from 'svelte-i18n'`
+
+`getMessageFormatter(messageId: string, locale: string): IntlMessageFormat`
+
+Returns an instance of a [`IntlMessageFormat`](https://github.com/formatjs/formatjs/blob/master/packages/intl-messageformat/README.md).

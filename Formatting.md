@@ -145,3 +145,35 @@ Formats a number with the specified locale and format. Please refer to the [#for
 -   `medium`: `{ hour: 'numeric', minute: 'numeric', second: 'numeric' }`
 -   `long`: `{ hour: 'numeric', minute: 'numeric', second: 'numeric', timeZoneName: 'short' }`
 -   `full`: `{ hour: 'numeric', minute: 'numeric', second: 'numeric', timeZoneName: 'short' }`
+
+### Accessing formatters directly
+
+`svelte-i18n` also provides a low-level API to access its formatter methods:
+
+```js
+import {
+  getDateFormatter,
+  getNumberFormatter,
+  getTimeFormatter,
+  getMessageFormatter
+} from 'svelte-i18n'
+```
+
+By using these methods, it's possible to manipulate values in a more specific way that fits your needs. For example, it's possible to create a method which receives a `date` and returns its relevant date related parts:
+
+```js
+import { getDateFormatter } from 'svelte-i18n'
+
+const getDateParts = date =>
+  getDateFormatter()
+    .formatToParts(date)
+    .filter(({ type }) => type !== 'literal')
+    .reduce((acc, { type, value }) => {
+      acc[type] = value
+      return acc
+    }, {})
+
+getDateParts(new Date(2020, 0, 1)) // { month: '1', day: '1', year: '2020' }
+```
+
+Check the [methods documentation](/kaisermann/svelte-i18n/wiki/Methods#low-level-api) for more information.
